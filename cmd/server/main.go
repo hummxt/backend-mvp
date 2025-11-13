@@ -3,16 +3,12 @@ package main
 import (
     "log"
     "net/http"
-    "myapp/internal/api"
-    "myapp/internal/config"
-    "myapp/internal/database"
+
+    "backend-mvp/internal"
 )
 
 func main() {
-    config.Load()
-    database.Connect()
-
     router := api.SetupRoutes()
-    log.Println("server aktivdi 7827 portunda")
+    log.Println("7827 portunda aktiv")
     http.ListenAndServe(":7827", router)
 }
